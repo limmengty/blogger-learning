@@ -8,35 +8,35 @@ Infrastructure layer that provides cross-service communication features (mTLS, l
 
 Without service mesh, infrastructure concerns couple to application code:
 
-```
-Without Service Mesh:
-Service A → implements mTLS
-          → implements retry logic
-          → implements circuit breaker
-          → implements distributed tracing
-          → Same in Service B, Service C...
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'lineColor': '#333'}}}%%
+flowchart TB
+    subgraph WithoutMesh["X Without Service Mesh (App Code Pollution)"]
+        SA[Service A]
+        SB[Service B]
+        SC[Service C]
+        SA -->|mTLS| M1[implement mTLS]
+        SA -->|retry| M2[implement retry]
+        SA -->|cb| M3[implement circuit breaker]
+        SA -->|tracing| M4[implement tracing]
+    end
 
-Application code is polluted with infrastructure concerns.
-Updating retry policy = code change + redeploy
-Different implementations = inconsistent behavior
-```
+    subgraph WithMesh["Check With Service Mesh (Sidecar Pattern)"]
+        A1[Service A] -->|envoy| E1[Envoy Sidecar]
+        A2[Service B] -->|envoy| E2[Envoy Sidecar]
+        A3[Service C] -->|envoy| E3[Envoy Sidecar]
+        E1 --> NET[Network]
+        E2 --> NET
+        E3 --> NET
+        Note1["App code: No infrastructure awareness!"]
+        Note2["Mesh provides: mTLS, retries, circuit breaking, tracing, metrics"]
+    end
 
-With Service Mesh:
-```
-With Service Mesh:
-Service A → Envoy Sidecar → Network
-Service B → Envoy Sidecar → Network
-Service C → Envoy Sidecar → Network
-
-Application code: No infrastructure awareness!
-
-Service mesh provides:
-- mTLS between services
-- Automatic retries
-- Circuit breaking
-- Distributed tracing
-- Metrics collection
-- Traffic management
+    style SA fill:#ffcccc stroke:#c62828 stroke-width:2px
+    style A1 fill:#c8e6c9 stroke:#2e7d32 stroke-width:2px
+    style E1 fill:#bbdefb stroke:#1565c0 stroke-width:2px
+    style E2 fill:#bbdefb stroke:#1565c0 stroke-width:2px
+    style E3 fill:#bbdefb stroke:#1565c0 stroke-width:2px
 ```
 
 ## Istio vs Linkerd vs Consul Connect

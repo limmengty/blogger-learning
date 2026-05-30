@@ -72,22 +72,23 @@ A quick-reference map from **scenario** to **recommended pattern(s)** — for wh
 ## Pattern Relationships
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'lineColor': '#333'}}}%%
 flowchart TB
     subgraph OP["Observer Pattern"]
         OP1[Observer Pattern]
     end
 
-    OP1 --> OP2["Outbox Pattern<br/>(durable Observer)"]
-    OP2 --> OP3["Job Buffer<br/>(downstream throttle)"]
+    OP1 --> OP2["Outbox Pattern (durable Observer)"]
+    OP2 --> OP3["Job Buffer (downstream throttle)"]
 
     subgraph SM["State Machine"]
         SM1[State Machine] --> SM2[Validates transition]
-        SM1 --> SM3[Observer<br/>(side effects on transition)]
+        SM1 --> SM3[Observer (side effects on transition)]
     end
 
     subgraph ST["Strategy"]
         ST1[Strategy] --> ST2[Swappable backends]
-        ST1 --> ST3[Request Context<br/>(selects backend per tenant)]
+        ST1 --> ST3[Request Context (selects backend per tenant)]
     end
 ```
 
