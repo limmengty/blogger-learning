@@ -10,17 +10,17 @@ Cache invalidation is the hard part of caching:
 
 ```mermaid
 flowchart LR
-    subgraph Problem["❌ Without Proper Invalidation"]
+    subgraph Problem["X Without Proper Invalidation"]
         U1[User updates profile]
         DB1[(DB<br/>updated)]
         C1[(Cache<br/>still old)]
         U1 --> DB1
         DB1 -.->|no invalidation| C1
         U2[Other user reads] --> C1
-        U2 -->|❌ sees stale| STALE[Stale data]
+        U2 -->|X sees stale| STALE[Stale data]
     end
 
-    subgraph Solution["✅ With Proper Invalidation"]
+    subgraph Solution["Check With Proper Invalidation"]
         U3[User updates profile]
         DB2[(DB<br/>updated)]
         C2[(Cache<br/>invalidated)]

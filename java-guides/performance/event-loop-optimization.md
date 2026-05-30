@@ -8,16 +8,16 @@ Optimizes the single-threaded event loop in reactive applications (Netty, Vert.x
 
 ```mermaid
 flowchart TB
-    subgraph Problem["❌ Event Loop (Single Thread)"]
+    subgraph Problem["X Event Loop (Single Thread)"]
         EL1[Event Loop]
         E1[event 1 fast] --> R1[response]
         E2[event 2 blocking] -->|blocks ALL| R2[response]
         E3[event 3 fast] --> R3[response]
-        E2 -.->|❌ blocked| E1
-        E2 -.->|❌ blocked| E3
+        E2 -.->|X blocked| E1
+        E2 -.->|X blocked| E3
     end
 
-    subgraph Solution["✅ With Optimization"]
+    subgraph Solution["Check With Optimization"]
         EL2[Event Loop<br/>fast only]
         WP[Worker Pool<br/>blocking ops]
         E21[event 1] --> R21

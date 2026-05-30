@@ -22,20 +22,20 @@ sequenceDiagram
     participant DB as Database
 
     rect rgb(255, 220, 220)
-        Note over C,DB: Without Retry (❌ Fails immediately)
+        Note over C,DB: Without Retry (X Fails immediately)
         C->>DB: Request
-        DB-->>SVC: Timeout ❌
+        DB-->>SVC: Timeout X
         SVC-->>C: 500 Error
     end
 
     rect rgb(220, 255, 220)
-        Note over C,DB: With Retry (✅ Eventually succeeds)
+        Note over C,DB: With Retry (Check Eventually succeeds)
         C->>DB: Attempt 1
         DB-->>SVC: Timeout (wait 500ms)
         SVC->>DB: Attempt 2
         DB-->>SVC: Timeout (wait 1000ms)
         SVC->>DB: Attempt 3
-        DB-->>SVC: Success ✅
+        DB-->>SVC: Success Check
         SVC-->>C: 200 OK
     end
 ```

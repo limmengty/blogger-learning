@@ -10,7 +10,7 @@ Alert fatigue is dangerous:
 
 ```mermaid
 flowchart TB
-    subgraph Problem["❌ Alert Fatigue"]
+    subgraph Problem["X Alert Fatigue"]
         A1["100 alerts/day"]
         A2["On-call burns out"]
         A3["Ignores 10% of alerts"]
@@ -19,7 +19,7 @@ flowchart TB
         A1 --> A2 --> A3 --> A4 --> A5
     end
 
-    subgraph Solution["✅ Right Balance"]
+    subgraph Solution["Check Right Balance"]
         F["Too few alerts = miss problems"]
         T["Too many alerts = ignore all"]
         R["Actionable alerts only"]

@@ -290,11 +290,11 @@ Investigation steps:
 | Aspect | OpenTelemetry | MDC | Custom |
 |--------|--------------|-----|--------|
 | Setup effort | Medium (agent + config) | Low (just filter) | Low |
-| Per-span attributes | ✅ Automatic + custom | Partial (via logger) | Manual |
-| Visual waterfall | ✅ Jaeger/Grafana | ❌ (logs only) | Custom build |
+| Per-span attributes | Check Automatic + custom | Partial (via logger) | Manual |
+| Visual waterfall | Check Jaeger/Grafana | X (logs only) | Custom build |
 | Overhead | ~1-3% CPU | Minimal | Minimal |
-| Automatic instrumentation | ✅ HTTP, DB, MQ | ❌ | ❌ |
-| Vendor neutrality | ✅ (exporter configurable) | N/A | N/A |
+| Automatic instrumentation | Check HTTP, DB, MQ | X | X |
+| Vendor neutrality | Check (exporter configurable) | N/A | N/A |
 
 ## Data Privacy Considerations
 

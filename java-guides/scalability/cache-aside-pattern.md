@@ -230,8 +230,8 @@ public void flushInvalidations() {
 
 | Aspect | Cache-Aside | Write-Through | Read-Through |
 |--------|-------------|--------------|-------------|
-| Cache on read miss | ✅ Populate manually | ✅ Automatic | ✅ Automatic |
-| Cache on write | ❌ (invalidate) | ✅ Write to cache + DB | ❌ |
+| Cache on read miss | Check Populate manually | Check Automatic | Check Automatic |
+| Cache on write | X (invalidate) | Check Write to cache + DB | X |
 | Complexity | Medium | Low | Low |
 | Data freshness | Good (invalidated) | Excellent | Fair |
 | Write perf impact | Low | Higher (2 writes) | N/A |

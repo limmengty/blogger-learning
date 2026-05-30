@@ -8,7 +8,7 @@ Scales an application by adding more instances rather than making a single insta
 
 ```mermaid
 flowchart TB
-    subgraph Vertical["❌ Vertical Scaling (Scale Up)"]
+    subgraph Vertical["X Vertical Scaling (Scale Up)"]
         V["┌─────────────────────┐
 │    Bigger Box       │
 │  More CPU, RAM      │
@@ -19,7 +19,7 @@ flowchart TB
         NoteV["Limits: Hardware max<br/>Cost: Exponential<br/>Single point of failure"]
     end
 
-    subgraph Horizontal["✅ Horizontal Scaling (Scale Out)"]
+    subgraph Horizontal["Check Horizontal Scaling (Scale Out)"]
         A1["App Instance 1"]
         A2["App Instance 2"]
         A3["App Instance 3"]
@@ -27,7 +27,7 @@ flowchart TB
         A1 --> LB
         A2 --> LB
         A3 --> LB
-        NoteH["✅ Linear scaling<br/>✅ Fault tolerance<br/>✅ Pay as you grow"]
+        NoteH["Check Linear scaling<br/>Check Fault tolerance<br/>Check Pay as you grow"]
     end
 
     style Vertical fill:#ffcdd2

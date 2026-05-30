@@ -10,22 +10,22 @@ Single-instance locks don't work at scale:
 
 ```mermaid
 flowchart TB
-    subgraph Problem["❌ Single-Instance Lock"]
+    subgraph Problem["X Single-Instance Lock"]
         IA[Instance A]
         IB[Instance B]
         L1["Local Lock"]
         IA --> L1
         IB --> L1
-        Note1["❌ Each instance has its own lock<br/>No coordination between instances"]
+        Note1["X Each instance has its own lock<br/>No coordination between instances"]
     end
 
-    subgraph Solution["✅ Redis Distributed Lock"]
+    subgraph Solution["Check Redis Distributed Lock"]
         IA2[Instance A]
         IB2[Instance B]
         R[(Redis<br/>SETNX Lock)]
         IA2 -->|SETNX| R
         IB2 -->|SETNX| R
-        Note2["✅ Centralized lock manager<br/>A gets lock, B is denied"]
+        Note2["Check Centralized lock manager<br/>A gets lock, B is denied"]
     end
 
     style Problem fill:#ffcdd2

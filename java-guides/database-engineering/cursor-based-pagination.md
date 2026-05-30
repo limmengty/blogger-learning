@@ -10,7 +10,7 @@ Offset pagination breaks at scale:
 
 ```mermaid
 flowchart TB
-    subgraph Offset["❌ Offset Pagination (O(n))"]
+    subgraph Offset["X Offset Pagination (O(n))"]
         O1[("1M rows")]
         O2["COUNT 0 to 99,990"]
         O3["SKIP 99,980 rows"]
@@ -19,7 +19,7 @@ flowchart TB
         O2 -.-|"Slow at scale"| O4
     end
 
-    subgraph Cursor["✅ Cursor Pagination (O(1))"]
+    subgraph Cursor["Check Cursor Pagination (O(1))"]
         C1[("1M rows")]
         C2["JUMP to cursor position"]
         C3["RETURN 10 rows"]

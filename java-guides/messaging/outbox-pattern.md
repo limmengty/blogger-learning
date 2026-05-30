@@ -27,12 +27,12 @@ The outbox pattern closes this gap by tying the event record to the transaction.
 
 ```mermaid
 flowchart LR
-    subgraph Naive["Naive Approach (❌ Inconsistent)"]
+    subgraph Naive["Naive Approach (X Inconsistent)"]
         N1[Entity save] --> N2[Message publish]
         N2 -->|FAILS| N3[Inconsistent state!]
     end
 
-    subgraph Outbox["Outbox Pattern (✅ Consistent)"]
+    subgraph Outbox["Outbox Pattern (Check Consistent)"]
         O1[Entity save<br/>+ OutboxEvent save]
         O1 --> O2[Single Transaction]
         O2 --> O3[Background publish]

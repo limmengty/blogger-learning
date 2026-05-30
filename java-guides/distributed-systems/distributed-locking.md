@@ -32,13 +32,13 @@ flowchart TB
         Redis[(Redis<br/>Distributed Lock)]
     end
 
-    T1 -.->|❌ Local lock only| Redis
-    T2 -.->|❌ Local lock only| Redis
-    T3 -.->|✅ Distributed lock works| Redis
+    T1 -.->|X Local lock only| Redis
+    T2 -.->|X Local lock only| Redis
+    T3 -.->|Check Distributed lock works| Redis
     Redis -->|coordinates| DB
 
-    T1 -.->|❌ Can't see| T2
-    T2 -.->|❌ Can't see| T3
+    T1 -.->|X Can't see| T2
+    T2 -.->|X Can't see| T3
 
     style JVM1 fill:#ffcdd2
     style JVM2 fill:#ffcdd2

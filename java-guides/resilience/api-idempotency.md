@@ -17,9 +17,9 @@ sequenceDiagram
     participant S as Server
 
     C->>S: Request (timeout)
-    S-->>C: Response lost ❌
+    S-->>C: Response lost X
     C->>S: Retry
-    S->>S: Duplicate execution ⚠️
+    S->>S: Duplicate execution Warning
 
     Note over C,S: Without idempotency = double charges, duplicate orders
 ```
@@ -246,11 +246,11 @@ Standard:       Idempotency-Key (IETF draft)
 
 | Operation | Safe Retries? | Idempotency Strategy |
 |-----------|---------------|---------------------|
-| GET /orders | ✅ Yes | No key needed (read-only) |
-| POST /orders | ❌ No | POST /orders with Idempotency-Key: UUID |
-| PUT /orders/{id} | ⚠️ Conditional | PUT with same key + ETag |
-| DELETE /orders/{id} | ⚠️ Conditional | Use last-modified-based conditional |
-| Payment charge | ❌ No | POST /payments + Idempotency-Key |
+| GET /orders | Check Yes | No key needed (read-only) |
+| POST /orders | X No | POST /orders with Idempotency-Key: UUID |
+| PUT /orders/{id} | Warning Conditional | PUT with same key + ETag |
+| DELETE /orders/{id} | Warning Conditional | Use last-modified-based conditional |
+| Payment charge | X No | POST /payments + Idempotency-Key |
 
 ## Return Cached vs Replay
 

@@ -8,13 +8,13 @@ Mutual TLS authenticates both client and server using X.509 certificates, provid
 
 ```mermaid
 flowchart LR
-    subgraph OneWay["One-Way TLS ❌"]
+    subgraph OneWay["One-Way TLS X"]
         B[Browser] -->|HTTPS| S[Server]
         S -->|certificate| B
         Note1["Client verifies server only"]
     end
 
-    subgraph MutualTLS["Mutual TLS ✅"]
+    subgraph MutualTLS["Mutual TLS Check"]
         A[Service A] <-->|mTLS| B2[Service B]
         A -->|certificate| B2
         B2 -->|certificate| A

@@ -15,25 +15,25 @@ sequenceDiagram
     participant K as Kafka
 
     rect rgb(255, 220, 220)
-        Note over SVC,DB: ❌ Dual Write Problem
+        Note over SVC,DB: X Dual Write Problem
         SVC->>DB: BEGIN TRANSACTION
         SVC->>DB: SAVE Order
         SVC->>DB: COMMIT
         SVC->>K: Send OrderCreatedEvent
-        K-->>SVC: ❌ Network failure!
+        K-->>SVC: X Network failure!
         Note over SVC,DB: Order saved but event NOT sent
         Note over K: Data inconsistency!
     end
 
     rect rgb(220, 255, 220)
-        Note over SVC,K: ✅ With Outbox Pattern
+        Note over SVC,K: Check With Outbox Pattern
         SVC->>DB: BEGIN TRANSACTION
         SVC->>DB: SAVE Order
         SVC->>DB: SAVE OutboxEvent (same transaction)
         SVC->>DB: COMMIT
         SVC->>DB: Polling reads PENDING event
         SVC->>K: Send OrderCreatedEvent
-        K-->>SVC: ✅ Success
+        K-->>SVC: Check Success
         SVC->>DB: Mark event PROCESSED
     end
 ```

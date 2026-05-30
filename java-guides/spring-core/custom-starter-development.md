@@ -10,7 +10,7 @@ Internal platform teams need to distribute shared configuration (DataSource, Red
 
 ```mermaid
 flowchart TB
-    subgraph Without["❌ Without Starter"]
+    subgraph Without["X Without Starter"]
         OS[OrderService]
         IS[InventoryService]
         PS[PaymentService]
@@ -20,7 +20,7 @@ flowchart TB
         Note1["30 copies = 30 maintenance burdens"]
     end
 
-    subgraph With["✅ With Starter"]
+    subgraph With["Check With Starter"]
         Dep[dependencies<br/>example-autoconfigure]
         AC[Auto-configuration]
         OS2[OrderService]

@@ -10,7 +10,7 @@ Architecture improves over time as complexity grows:
 
 ```mermaid
 flowchart TB
-    subgraph MVC["1. Classic MVC ❌"]
+    subgraph MVC["1. Classic MVC X"]
         C1[Controller]
         S1[Service]
         R1[Repository]
@@ -18,7 +18,7 @@ flowchart TB
         C1 --> S1 --> R1 --> DB1
     end
 
-    subgraph HEAVY["2. Service Layer Heavy ❌"]
+    subgraph HEAVY["2. Service Layer Heavy X"]
         C2[Controller]
         S2[Service ← Smart]
         DO[Domain Objects ← Anemic]
@@ -28,14 +28,14 @@ flowchart TB
         S2 --> R2
     end
 
-    subgraph TXSCRIPT["3. Transaction Scripts ❌"]
+    subgraph TXSCRIPT["3. Transaction Scripts X"]
         C3[Controller]
         TS[TransactionScript]
         R3[Repository]
         C3 --> TS --> R3
     end
 
-    subgraph RICH["4. Rich Domain Model ✅"]
+    subgraph RICH["4. Rich Domain Model Check"]
         C4[Controller]
         AS[Application Service]
         D[Domain]
@@ -45,7 +45,7 @@ flowchart TB
         D --> R4
     end
 
-    subgraph HEXAGONAL["5. Hexagonal ✅"]
+    subgraph HEXAGONAL["5. Hexagonal Check"]
         DA[Driving Adapters]
         IP[Input Ports]
         DOM[Domain<br/>(Pure)]

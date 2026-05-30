@@ -10,18 +10,18 @@ Concurrency bugs are among the hardest to debug because they're non-deterministi
 
 ```mermaid
 flowchart TB
-    subgraph Problems["❌ Without Concurrency Patterns"]
+    subgraph Problems["X Without Concurrency Patterns"]
         RA[Thread A reads x] --> RB[Thread B modifies x]
         RB --> SA[Thread A uses stale x]
-        RA -.->|❌ Race condition| RC
+        RA -.->|Race condition| RC
 
         L1A[Thread A locks R1] --> L2B[Thread B locks R2]
         L2B --> L1B[Thread A tries R2<br/>blocked]
         L1B --> L2A[Thread B tries R1<br/>blocked]
-        L1A -.->|❌ Deadlock| DL
+        L1A -.->|Deadlock| DL
     end
 
-    subgraph Solutions["✅ With Concurrency Patterns"]
+    subgraph Solutions["Check With Concurrency Patterns"]
         PC[Predictable concurrent access]
         RC2[Race conditions prevented]
         ND[No deadlocks<br/>(or detected early)]

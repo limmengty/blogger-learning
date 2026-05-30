@@ -10,23 +10,23 @@ Combines orchestration (central coordinator) and choreography (event-driven) to 
 flowchart TB
     subgraph PROBLEMS["Problems with Pure Approaches"]
         subgraph ORCH_PROBS["Orchestration Problems"]
-            OP1["❌ Single point of failure"]
-            OP2["❌ God object anti-pattern"]
-            OP3["❌ Hard to extend"]
+            OP1["X Single point of failure"]
+            OP2["X God object anti-pattern"]
+            OP3["X Hard to extend"]
         end
 
         subgraph CHOREO_PROBS["Choreography Problems"]
-            CP1["❌ Hidden saga state"]
-            CP2["❌ Circular dependencies"]
-            CP3["❌ Hard to debug"]
+            CP1["X Hidden saga state"]
+            CP2["X Circular dependencies"]
+            CP3["X Hard to debug"]
         end
     end
 
     subgraph SOLUTION["Combined Approach"]
         direction LR
-        SO1["🔵 Orchestrator<br/>manages state machine<br/>(visible, controllable)"] 
-        SO2["🟢 Services publish events<br/>(loose coupling)"]
-        SO3["🟡 Choreography handles<br/>compensation reactions"]
+        SO1["Blue Orchestrator<br/>manages state machine<br/>(visible, controllable)"]
+        SO2["Green Services publish events<br/>(loose coupling)"]
+        SO3["Yellow Choreography handles<br/>compensation reactions"]
     end
 
     style ORCH_PROBS fill:#ffcdd2

@@ -10,14 +10,14 @@ Without aggregates, consistency collapses:
 
 ```mermaid
 flowchart TB
-    subgraph Problem["❌ Without Aggregate Roots"]
+    subgraph Problem["X Without Aggregate Roots"]
         O[Order] --> C[Customer]
         O --> L[OrderLine]
         O --> P[Product]
         Note1["Which to save? Who is responsible?<br/>Lock entire system?"]
     end
 
-    subgraph Solution["✅ With Aggregates"]
+    subgraph Solution["Check With Aggregates"]
         AR[Order<br/>Aggregate Root]
         OL[OrderLine<br/>belongs to Order]
         OLI[OrderLineItem<br/>belongs to OrderLine]

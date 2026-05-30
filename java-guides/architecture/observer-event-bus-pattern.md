@@ -16,14 +16,14 @@ Direct calls create tight coupling:
 
 ```mermaid
 flowchart TB
-    subgraph TightCoupling["❌ Tight Coupling (Problem)"]
+    subgraph TightCoupling["X Tight Coupling (Problem)"]
         OS[OrderService] -->|direct call| ES[EmailService]
         OS -->|direct call| IS[InventoryService]
         OS -->|direct call| AS[AnalyticsService]
         ES -.->|fails| OS
     end
 
-    subgraph EventBusDecoupled["✅ With Event Bus (Decoupled)"]
+    subgraph EventBusDecoupled["Check With Event Bus (Decoupled)"]
         OS2[OrderService] -->|publishes| EB[EventBus]
         EB -->|AFTER_COMMIT| EL[EmailListener]
         EB -->|AFTER_COMMIT| IL[InventoryListener]

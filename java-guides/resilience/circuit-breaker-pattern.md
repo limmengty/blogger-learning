@@ -265,12 +265,12 @@ circuitBreaker.failureRate             // percentage
 
 | Aspect | Resilience4j | Spring Retry | Hystrix (deprecated) |
 |--------|-------------|--------------|--------------------|
-| Circuit Breaker | ✅ Yes | ❌ No | ✅ Yes |
-| Retry | ✅ Yes | ✅ Yes | ✅ Yes (embedded) |
-| Bulkhead | ✅ Yes | ❌ No | ✅ Yes |
-| Rate Limiter | ✅ Yes | ❌ No | ❌ No |
-| Maintenance | Active | Active | ⚠️ Deprecated |
-| Spring Boot 3.x support | ✅ Yes | ✅ Yes | ❌ No (removed from 3.x) |
+| Circuit Breaker | Check Yes | X No | Check Yes |
+| Retry | Check Yes | Check Yes | Check Yes (embedded) |
+| Bulkhead | Check Yes | X No | Check Yes |
+| Rate Limiter | Check Yes | X No | X No |
+| Maintenance | Active | Active | Warning Deprecated |
+| Spring Boot 3.x support | Check Yes | Check Yes | X No (removed from 3.x) |
 
 ## Anti-Patterns
 

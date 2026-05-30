@@ -10,7 +10,7 @@ Working with JPA without understanding internals leads to problems:
 
 ```mermaid
 flowchart LR
-    subgraph Problems["❌ Common JPA Problems"]
+    subgraph Problems["X Common JPA Problems"]
         P1["Session/EntityManager scope<br/>Updates lost after EM closes"]
         P2["N+1 queries<br/>findAll() = 1 + N queries"]
         P3["Stale data<br/>Tx1 overwrites Tx2 changes"]

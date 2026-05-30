@@ -37,12 +37,12 @@ public class Claims {
 
 | Use Case | JWT is Good | Use Session Instead |
 |----------|------------|---------------------|
-| Microservices (stateless auth across API Gateway) | ✅ Yes | ❌ (req session affinity) |
-| Mobile apps | ✅ Yes | ⚠️ (cookie issues) |
-| Third-party API access | ✅ Yes | ❌ |
-| Server-to-server (M2M) | ✅ Yes | ⚠️ |
-|Long-lived sessions (> 24h) | ⚠️ (rotation needed) | ✅ |
-| Sensitive session data | ⚠️ (store hash only) | ✅ |
+| Microservices (stateless auth across API Gateway) | Check Yes | X (req session affinity) |
+| Mobile apps | Check Yes | Warning (cookie issues) |
+| Third-party API access | Check Yes | X |
+| Server-to-server (M2M) | Check Yes | Warning |
+|Long-lived sessions (> 24h) | Warning (rotation needed) | Check |
+| Sensitive session data | Warning (store hash only) | Check |
 
 ## JWT Authentication Flow
 
@@ -295,9 +295,9 @@ public class TokenRevocationService {
 
 | Aspect | JWT | Opaque Token |
 |--------|-----|--------------|
-| Stateless validation | ✅ (verify signature) | ❌ (must call auth server) |
-| Contains claims | ✅ | ❌ |
-| Revocable | ❌ (until expiry) | ✅ (via token store) |
+| Stateless validation | Check (verify signature) | X (must call auth server) |
+| Contains claims | Check | X |
+| Revocable | X (until expiry) | Check (via token store) |
 | Size | Larger (> 1KB) | Small (32-64 bytes) |
 | Scalability | High (no shared state) | Medium (Redis dependency) |
 | Use when | Services need to validate without calling auth server | Centralized session control needed |

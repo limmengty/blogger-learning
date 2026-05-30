@@ -10,7 +10,7 @@ Without consumer groups, you'd have to manually coordinate who's processing what
 
 ```mermaid
 flowchart TB
-    subgraph WithoutCG["❌ Without Consumer Groups"]
+    subgraph WithoutCG["X Without Consumer Groups"]
         P[Producer]
         T[Topic<br/>12 partitions]
         C1[Consumer 1]
@@ -25,13 +25,13 @@ flowchart TB
         C3 -.x|"dies"| T
     end
 
-    subgraph WithCG["✅ With Consumer Groups"]
+    subgraph WithCG["Check With Consumer Groups"]
         P2[Producer]
         T2[Topic<br/>12 partitions]
         G["order-processor<br/>group"]
         C21[Consumer 1]
         C22[Consumer 2]
-        C23[Consumer 3<br/>⚠️ died]
+        C23[Consumer 3<br/>Warning died]
         C24[Consumer 4]
         P2 --> T2
         T2 -->|auto-assign| G

@@ -10,7 +10,7 @@ Without read replicas, primary handles all traffic:
 
 ```mermaid
 flowchart TB
-    subgraph WithoutReplica["❌ Without Read Replica"]
+    subgraph WithoutReplica["X Without Read Replica"]
         W1[Write traffic]
         R1[Read traffic]
         P[(Primary DB<br/>bottleneck)]
@@ -19,7 +19,7 @@ flowchart TB
         Note1["50K writes + 100K reads/sec<br/>→ overwhelmed"]
     end
 
-    subgraph WithReplica["✅ With Read Replica"]
+    subgraph WithReplica["Check With Read Replica"]
         W2[Write traffic] --> P2[(Primary DB<br/>10K writes/sec)]
         R2[Read traffic] --> R3[(Replica 1<br/>30K reads)]
         R2 --> R4[(Replica 2<br/>30K reads)]

@@ -10,11 +10,11 @@ Big-bang rewrites fail because they lose accumulated business knowledge embedded
 
 ```mermaid
 flowchart TB
-    subgraph BigBang["❌ Big-Bang Rewrite Problem"]
+    subgraph BigBang["X Big-Bang Rewrite Problem"]
         BB["Rewrite for 2 years<br/>Legacy patches accumulate<br/>Business knowledge lost<br/>New bugs introduced<br/>Nobody understands"]
     end
 
-    subgraph Strangler["✅ Strangler Fig Solution"]
+    subgraph Strangler["Check Strangler Fig Solution"]
         M1["Month 1: New features → new system"]
         M3["Month 3: Cut over some features"]
         M6["Month 6: More features strangulated"]

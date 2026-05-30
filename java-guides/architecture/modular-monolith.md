@@ -10,11 +10,11 @@ The "monolith vs microservices" false dilemma ignores the real question: **what 
 
 ```mermaid
 flowchart TB
-    subgraph WithoutBoundaries["❌ Without Module Boundaries"]
+    subgraph WithoutBoundaries["X Without Module Boundaries"]
         BIG["Big Ball of Mud<br/>All logic in one package"]
     end
 
-    subgraph WithBoundaries["✅ With Module Boundaries"]
+    subgraph WithBoundaries["Check With Module Boundaries"]
         subgraph MOD1["Order Module"]
             O1[Order Domain]
             O2[Order Service]

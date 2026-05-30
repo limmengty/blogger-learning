@@ -10,7 +10,7 @@ Without CPU profiling, optimization is guesswork:
 
 ```mermaid
 flowchart TB
-    subgraph Without["❌ Without CPU Profiling (Guesswork)"]
+    subgraph Without["X Without CPU Profiling (Guesswork)"]
         W1["Application is slow"] --> W2["Guess: Database?"]
         W2 --> W3["Optimize indexes"]
         W3 --> W4["Still slow"]
@@ -20,7 +20,7 @@ flowchart TB
         W7 --> W8["... weeks of guessing"]
     end
 
-    subgraph With["✅ With CPU Profiling (Targeted)"]
+    subgraph With["Check With CPU Profiling (Targeted)"]
         P1["Application is slow"] --> P2["Profile"]
         P2 --> P3["getOrder() takes 40% CPU"]
         P3 --> P4["Fix: batch query"]

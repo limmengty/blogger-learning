@@ -17,11 +17,11 @@ Without sharding, a single table reaches I/O limits even with SSDs:
 
 ```mermaid
 flowchart TB
-    subgraph Without["❌ Without Sharding"]
+    subgraph Without["X Without Sharding"]
         DB[(Single PostgreSQL<br/>~50k writes/sec)]
     end
 
-    subgraph With["✅ With Sharding x8"]
+    subgraph With["Check With Sharding x8"]
         S1[(Shard 1)]
         S2[(Shard 2)]
         S3[(Shard 3)]

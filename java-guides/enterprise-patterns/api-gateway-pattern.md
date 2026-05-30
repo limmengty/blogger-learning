@@ -10,7 +10,7 @@ Without a gateway, cross-cutting concerns scatter across services:
 
 ```mermaid
 flowchart TB
-    subgraph WithoutGW["❌ Without Gateway (Duplicated)"]
+    subgraph WithoutGW["X Without Gateway (Duplicated)"]
         C[Client]
         SA[Service A]
         SB[Service B]
@@ -26,7 +26,7 @@ flowchart TB
         SC -.->|rate| R3[Rate Limit]
     end
 
-    subgraph WithGW["✅ With Gateway (Centralized)"]
+    subgraph WithGW["Check With Gateway (Centralized)"]
         C2[Client]
         GW[API Gateway]
         A[Auth]

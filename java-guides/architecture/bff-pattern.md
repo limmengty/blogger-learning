@@ -19,7 +19,7 @@ Without BFF, either:
 
 ```mermaid
 flowchart TB
-    subgraph WithoutBFF["❌ Without BFF (Coupled)"]
+    subgraph WithoutBFF["X Without BFF (Coupled)"]
         M["[Mobile App]"]
         W["[Web App]"]
         T["[3rd Party]"]
@@ -29,7 +29,7 @@ flowchart TB
         T --> PS
     end
 
-    subgraph WithBFF["✅ With BFF (Decoupled)"]
+    subgraph WithBFF["Check With BFF (Decoupled)"]
         MBFF["MobileBFF<br/>/mobile-api/products"]
         WBFF["WebBFF<br/>/web-api/products"]
         PBFF["PartnerBFF<br/>/partners-api/products"]

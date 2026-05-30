@@ -17,7 +17,7 @@ Without hexagonal architecture, domain logic becomes   to the web framework (Spr
 
 ```mermaid
 flowchart LR
-    subgraph Traditional["Traditional (Coupled) ❌"]
+    subgraph Traditional["Traditional (Coupled) X"]
         C1["[Controller]"]
         S1["[Service]"]
         R1["[JPA Repository]"]
@@ -25,7 +25,7 @@ flowchart LR
         C1 --> S1 --> R1 --> DB1
     end
 
-    subgraph Hexagonal["Hexagonal (Decoupled) ✅"]
+    subgraph Hexagonal["Hexagonal (Decoupled) Check"]
         DA["[REST Adapter]"]
         AS["[Service]"]
         PI["[Port Interface]"]

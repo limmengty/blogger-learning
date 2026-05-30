@@ -8,7 +8,7 @@ A scalable, low-latency garbage collector designed for applications requiring mi
 
 ```mermaid
 flowchart LR
-    subgraph G1["❌ G1 GC (Large Heap)"]
+    subgraph G1["X G1 GC (Large Heap)"]
         A1[Application]
         G1a["GC pause 100-500ms"]
         G1b["GC pause 100-500ms"]
@@ -16,7 +16,7 @@ flowchart LR
         A1 --> G1a --> G1b --> G1c
     end
 
-    subgraph ZGC["✅ ZGC"]
+    subgraph ZGC["Check ZGC"]
         A2[Application]
         Z1["sub-ms pause"]
         Z2["sub-ms pause"]

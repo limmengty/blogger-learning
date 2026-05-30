@@ -10,13 +10,13 @@ Integration tests catch breakages too late:
 
 ```mermaid
 flowchart TB
-    subgraph Without["❌ Without Contract Testing"]
+    subgraph Without["X Without Contract Testing"]
         DEV[Dev] --> IT[Integration Tests]
         IT -->|pass| DEPLOY[Deploy]
         DEPLOY -->|Consumer A uses v1| BREAK[Consumer A breaks<br/>in production]
     end
 
-    subgraph With["✅ With Contract Testing"]
+    subgraph With["Check With Contract Testing"]
         CA[Consumer A defines contract]
         CA --> P[Provider verifies contract]
         P -->|pass| CI[Breaks in CI<br/>not in production]

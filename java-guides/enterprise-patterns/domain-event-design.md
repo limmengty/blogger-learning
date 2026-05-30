@@ -10,7 +10,7 @@ Without standardized domain events:
 
 ```mermaid
 flowchart LR
-    subgraph TightlyCoupled["❌ Tightly Coupled (Problem)"]
+    subgraph TightlyCoupled["X Tightly Coupled (Problem)"]
         OS[OrderService] -->|knows about| ES[EmailService]
         OS -->|knows about| NS[NotificationService]
         OS -->|knows about| AS[Analytics]
@@ -52,9 +52,9 @@ flowchart TB
 ```
 
 **Result:**
-- ✅ OrderService knows nothing about downstream consumers
-- ✅ Adding new consumer = new subscription, no code change in OrderService
-- ✅ Resilience: EventBus handles failures, retries, dead letter
+- Check OrderService knows nothing about downstream consumers
+- Check Adding new consumer = new subscription, no code change in OrderService
+- Check Resilience: EventBus handles failures, retries, dead letter
 
 ## Event Structure
 
